@@ -16,4 +16,4 @@ Allow: /
 Disallow: /private/
 
 # Sitemap reference
-Sitemap: https://rodrigopiccelli.com/sitemap.xml
+Sitemap: https://{{host}}/sitemap.xml

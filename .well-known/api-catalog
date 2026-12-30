@@ -1,11 +1,11 @@
 {
   "linkset": [
     {
-      "anchor": "https://rodrigopiccelli.com/.well-known/api-catalog",
+      "anchor": "https://{{host}}/.well-known/api-catalog",
       "item": [
         {
-          "href": "https://rodrigopiccelli.com/.well-known/search",
-          "title": "Site search (GET ?q=, returns Markdown)",
+          "href": "https://{{host}}/.well-known/search",
+          "title": "{{search_title}}",
           "type": "text/markdown"
         }
       ]

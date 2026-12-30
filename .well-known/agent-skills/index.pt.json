@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "profile-contact",
+      "type": "skill-md",
+      "description": "Encontrar os perfis profissionais e canais de contato de Rodrigo Piccelli no GitHub, LinkedIn e Instagram.",
+      "url": "/.well-known/agent-skills/profile-contact/SKILL.md",
+      "digest": "sha256:309262052a7be0d0144a86aabfaa0079cb7c626af1257f9d4cb10f5a78a5e2e3"
+    }
+  ]
+}

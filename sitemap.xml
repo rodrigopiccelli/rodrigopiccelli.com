@@ -5,8 +5,8 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
  <url>
-  <loc>https://rodrigopiccelli.com/</loc>
-  <lastmod>2026-07-30</lastmod>
+  <loc>https://{{host}}/</loc>
+  <lastmod>2026-12-30</lastmod>
   <changefreq>monthly</changefreq>
   <priority>1.0</priority>
  </url>
