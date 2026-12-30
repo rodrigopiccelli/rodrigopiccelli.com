@@ -1,0 +1,21 @@
+# Deploy: /etc/systemd/system/
+[Unit]
+Description=MCP server for rodrigopiccelli.com
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/mcp-profile/server.py
+Restart=on-failure
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+IPAddressDeny=any
+IPAddressAllow=localhost
+MemoryMax=64M
+TasksMax=32
+
+[Install]
+WantedBy=multi-user.target
