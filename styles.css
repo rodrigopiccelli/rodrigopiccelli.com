@@ -64,7 +64,7 @@ p {
 
 .flags a:hover img,
 .flags a:focus-visible img,
-.flags [aria-current] img {
+.flags [aria-current="true"] img {
   opacity: 1;
 }
 
