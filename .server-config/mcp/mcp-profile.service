@@ -1,6 +1,6 @@
 # Deploy: /etc/systemd/system/
 [Unit]
-Description=MCP server for rodrigopiccelli.com
+Description=MCP and A2A server for rodrigopiccelli.com
 After=network.target
 
 [Service]

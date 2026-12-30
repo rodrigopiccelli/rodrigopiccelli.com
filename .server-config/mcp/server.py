@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Stateless MCP server (Streamable HTTP, JSON responses) for the public profile."""
+"""Stateless MCP (/mcp) and A2A 1.0 (/a2a) server for the public profile."""
 import json
 import re
+import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -16,6 +17,52 @@ class RpcError(Exception):
     def __init__(self, code, message):
         super().__init__(message)
         self.code = code
+
+
+def profile(portuguese):
+    name = "SKILL.pt.md" if portuguese else "SKILL.md"
+    text = (SKILLS / name).read_text(encoding="utf-8")
+    return re.sub(r"\A---\n.*?\n---\n", "", text, flags=re.S).strip()
+
+
+def answer(question, portuguese):
+    text = profile(portuguese)
+    asked = [s for s in ("github", "linkedin", "instagram") if s in question.lower()]
+    lines = [line for line in text.splitlines()
+             if any(line.lower().startswith(f"- {s}") for s in asked)]
+    return "\n".join(lines) or text
+
+
+def handle_a2a(method, params, portuguese):
+    if method == "SendMessage":
+        message = params.get("message")
+        if not isinstance(message, dict) or not isinstance(message.get("messageId"), str):
+            raise RpcError(-32602, "Invalid parameters: message.messageId is required")
+        if message.get("taskId"):
+            raise RpcError(-32001, "Task not found")
+        parts = message.get("parts")
+        if message.get("role") != "ROLE_USER" or not isinstance(parts, list) or not parts:
+            raise RpcError(-32602, "Invalid parameters: a ROLE_USER message with parts is required")
+        texts = [p["text"] for p in parts if isinstance(p, dict) and isinstance(p.get("text"), str)]
+        if not texts:
+            raise RpcError(-32005, "Only text parts are supported")
+        context = message.get("contextId")
+        return {"message": {
+            "messageId": str(uuid.uuid4()),
+            "contextId": context if isinstance(context, str) and context else str(uuid.uuid4()),
+            "role": "ROLE_AGENT",
+            "parts": [{"text": answer(" ".join(texts), portuguese), "mediaType": "text/markdown"}],
+        }}
+    # Replies are direct messages, so no task ever exists
+    if method == "ListTasks":
+        return {"tasks": [], "nextPageToken": "", "pageSize": 50, "totalSize": 0}
+    if method in ("GetTask", "CancelTask"):
+        raise RpcError(-32001, "Task not found")
+    if method in ("SendStreamingMessage", "SubscribeToTask", "GetExtendedAgentCard"):
+        raise RpcError(-32004, "Operation not supported")
+    if method.endswith(("TaskPushNotificationConfig", "TaskPushNotificationConfigs")):
+        raise RpcError(-32003, "Push notifications are not supported")
+    raise RpcError(-32601, "Method not found")
 
 
 def handle(method, params, portuguese):
@@ -43,10 +90,7 @@ def handle(method, params, portuguese):
     if method == "tools/call":
         if params.get("name") != TOOL:
             raise RpcError(-32602, "Unknown tool")
-        name = "SKILL.pt.md" if portuguese else "SKILL.md"
-        text = (SKILLS / name).read_text(encoding="utf-8")
-        text = re.sub(r"\A---\n.*?\n---\n", "", text, flags=re.S).strip()
-        return {"content": [{"type": "text", "text": text}]}
+        return {"content": [{"type": "text", "text": profile(portuguese)}]}
     raise RpcError(-32601, "Method not found")
 
 
@@ -78,8 +122,9 @@ class Handler(BaseHTTPRequestHandler):
         origin = self.headers.get("Origin")
         if origin and origin not in ORIGINS:
             return self.reply(403)
+        a2a = self.path == "/a2a"
         version = self.headers.get("MCP-Protocol-Version")
-        if version and version not in VERSIONS:
+        if not a2a and version and version not in VERSIONS:
             return self.error(400, -32600, "Unsupported protocol version")
         try:
             length = int(self.headers.get("Content-Length", ""))
@@ -99,8 +144,11 @@ class Handler(BaseHTTPRequestHandler):
         if not isinstance(message["method"], str) or not isinstance(params, dict):
             return self.error(400, -32600, "Invalid request", message["id"])
         portuguese = self.headers.get("Host", "").endswith(".br")
+        # A2A treats a missing version header as 0.3
+        if a2a and self.headers.get("A2A-Version") != "1.0":
+            return self.error(200, -32009, "Only A2A-Version 1.0 is supported", message["id"])
         try:
-            result = handle(message["method"], params, portuguese)
+            result = (handle_a2a if a2a else handle)(message["method"], params, portuguese)
         except RpcError as exc:
             return self.error(200, exc.code, str(exc), message["id"])
         self.reply(200, {"jsonrpc": "2.0", "id": message["id"], "result": result})
