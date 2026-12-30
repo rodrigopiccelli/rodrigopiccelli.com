@@ -47,9 +47,25 @@ p {
   margin: 8px 0 24px;
 }
 
-.lang {
-  font-family: 'Poppins', sans-serif;
-  color: #fff;
+.flags {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  gap: 10px;
+}
+
+.flags img {
+  display: block;
+  width: 30px;
+  height: 20px;
+  opacity: 0.45;
+}
+
+.flags a:hover img,
+.flags a:focus-visible img,
+.flags [aria-current] img {
+  opacity: 1;
 }
 
 .button {
