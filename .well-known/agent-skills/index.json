@@ -1,14 +1,12 @@
 {
-  "$schema": "https://agentskills.io/schema/v0.2.0",
-  "version": "0.2.0",
-  "published_at": "2026-07-30T00:00:00Z",
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
   "skills": [
     {
       "name": "profile-contact",
-      "type": "action",
-      "description": "View Rodrigo Piccelli's professional profile and contact information via GitHub, LinkedIn, and Instagram.",
-      "url": "https://rodrigopiccelli.com/",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "type": "skill-md",
+      "description": "Find Rodrigo Piccelli's professional profiles and contact channels on GitHub, LinkedIn and Instagram.",
+      "url": "/.well-known/agent-skills/profile-contact/SKILL.md",
+      "digest": "sha256:766a8bd9f616874a9f68607711cf1905a631a1158429176cdfc50aaeaef1d299"
     }
   ]
 }

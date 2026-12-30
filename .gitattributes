@@ -1,0 +1,2 @@
+# The skill digest is computed over LF bytes
+.well-known/agent-skills/** text eol=lf
