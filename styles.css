@@ -31,11 +31,30 @@ body {
   }
 }
 
-button {
+h1,
+p {
+  font-family: 'Poppins', sans-serif;
+  color: #fff;
+  text-align: center;
+}
+
+h1 {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+p {
+  margin: 8px 0 24px;
+}
+
+.button {
   font-family: 'Poppins', sans-serif;
   font-size: 18px;
   font-weight: bold;
+  line-height: normal;
   color: #000;
+  text-decoration: none;
+  box-sizing: border-box;
 }
 
 #photo {
@@ -68,7 +87,7 @@ li {
   width: 100%;
 }
 
-button {
+.button {
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -86,7 +105,7 @@ button {
   color:#fff
 }
 
-button::before {
+.button::before {
   content: "";
   position: absolute;
   right: -11px;
