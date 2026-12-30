@@ -50,7 +50,7 @@ p {
 .flags {
   position: absolute;
   top: 16px;
-  right: 16px;
+  right: max(16px, calc(50% - 410px));
   display: flex;
   gap: 10px;
 }
