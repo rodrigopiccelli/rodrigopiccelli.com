@@ -47,6 +47,11 @@ p {
   margin: 8px 0 24px;
 }
 
+.lang {
+  font-family: 'Poppins', sans-serif;
+  color: #fff;
+}
+
 .button {
   font-family: 'Poppins', sans-serif;
   font-size: 18px;
